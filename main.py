@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPExeption
+from fastapi import FastAPI, HTTPException
 app = FastAPI(title="MyShop", version="0.0.1")
 
 shop_db ={
@@ -34,4 +34,13 @@ async def get_product(id: int):
     if shop_db.get(id, None):
         return {"data" : shop_db[id]}
     else:
-        raise HTTPExeption(status_code = 404, detil="Товара не существует")
+        raise HTTPException(status_code = 404, detail="Товара не существует")
+
+@app.post("/products/" , tags=["Товары"])
+async def add_product(data: dict[str,str]): 
+    id = len(shop_db.keys())
+
+    shop_db[id] = data  
+    return {"msg" : "Товар добавлен"}
+
+ 
