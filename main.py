@@ -18,9 +18,6 @@ shop_db ={
         "price" : 50
     },
 }
-
-
-
 @app.get("/" , tags=["Магазин"])
 async def home():
     return {"data" : "Welcome to my Shop"}
